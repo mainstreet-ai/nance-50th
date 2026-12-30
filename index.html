@@ -202,6 +202,12 @@
           Watch the Announcement
         </a>
         <a
+          href="#count-me-in"
+          class="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-navyMid/50 px-7 py-3 font-sans text-xs sm:text-sm font-medium uppercase tracking-widest text-goldLight transition hover:border-goldLight hover:bg-navyLight/60"
+        >
+          Count Me In
+        </a>
+        <a
           href="#weekend-details"
           class="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-navyMid/50 px-7 py-3 font-sans text-xs sm:text-sm font-medium uppercase tracking-widest text-goldLight transition hover:border-goldLight hover:bg-navyLight/60"
         >
@@ -462,13 +468,79 @@
       </div>
     </section>
 
+    <!-- COUNT ME IN FORM -->
+    <section id="count-me-in" class="py-10 sm:py-14">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <p class="font-script text-4xl sm:text-5xl text-goldLight mb-1">Count Me In</p>
+        <div class="gold-divider w-36 mx-auto my-4"></div>
+        <p class="font-sans text-sm sm:text-base text-sand/85 leading-relaxed">
+          Let us know if you think you can make it. This is only a rough headcount, and it goes straight to Lisa and Lorie.
+        </p>
+      </div>
+
+      <form method="POST" action="https://lineagestudio.app.n8n.cloud/webhook/nance-50th-count-me-in" id="countForm" class="navy-card rounded-3xl p-6 sm:p-9 shadow-cardGlow max-w-2xl mx-auto space-y-6">
+        <div>
+          <label for="guestName" class="block font-sans text-sm text-goldLight mb-1.5">Your name (required)</label>
+          <input type="text" id="guestName" name="guestName" required maxlength="120" autocomplete="name" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+        </div>
+
+        <fieldset>
+          <legend class="block font-sans text-sm text-goldLight mb-1.5">Do you think you can make it? (required)</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-sans text-sm text-white">
+            <label class="flex items-center gap-3 rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 cursor-pointer"><input type="radio" name="attending" value="Yes" required class="w-5 h-5 accent-gold" /> Yes, count me in</label>
+            <label class="flex items-center gap-3 rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 cursor-pointer"><input type="radio" name="attending" value="Maybe" class="w-5 h-5 accent-gold" /> Maybe</label>
+            <label class="flex items-center gap-3 rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 cursor-pointer"><input type="radio" name="attending" value="No" class="w-5 h-5 accent-gold" /> Can't make it</label>
+          </div>
+        </fieldset>
+
+        <div id="visitDetails" class="space-y-6">
+          <div>
+            <label for="partySize" class="block font-sans text-sm text-goldLight mb-1.5">How many people, including you?</label>
+            <input type="number" id="partySize" name="partySize" min="1" max="50" value="1" inputmode="numeric" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+          </div>
+          <fieldset>
+            <legend class="block font-sans text-sm text-goldLight mb-1.5">Which days?</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-sm text-white">
+              <label class="flex items-center gap-3 rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 cursor-pointer"><input type="checkbox" name="friday" value="Yes" class="w-5 h-5 accent-gold" /> Friday, July 30: Family Reunion</label>
+              <label class="flex items-center gap-3 rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 cursor-pointer"><input type="checkbox" name="saturday" value="Yes" class="w-5 h-5 accent-gold" /> Saturday, July 31: Vow Renewal</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="cell" class="block font-sans text-sm text-goldLight mb-1.5">Best cell number</label>
+            <input type="tel" id="cell" name="cell" maxlength="40" autocomplete="tel" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+          </div>
+          <div>
+            <label for="guestEmail" class="block font-sans text-sm text-goldLight mb-1.5">Best email</label>
+            <input type="email" id="guestEmail" name="email" maxlength="160" autocomplete="email" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+          </div>
+          <p class="sm:col-span-2 -mt-3 font-sans text-xs text-sand/70">Please give at least one so we can send your formal invitation.</p>
+        </div>
+
+        <div>
+          <label for="message" class="block font-sans text-sm text-goldLight mb-1.5">Names of others coming, or a note (optional)</label>
+          <textarea id="message" name="message" rows="3" maxlength="1500" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40"></textarea>
+        </div>
+
+        <div style="position:absolute;left:-9999px" aria-hidden="true">
+          <label>Leave this blank <input type="text" name="nfa_extra" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <button type="submit" id="countSubmit" class="w-full rounded-full bg-gradient-to-r from-gold via-goldSoft to-goldLight px-7 py-4 font-sans text-sm font-semibold uppercase tracking-widest text-navyDeep shadow-goldGlow transition hover:scale-[1.01] active:scale-[0.99]">
+          Send My Reply
+        </button>
+      </form>
+    </section>
+
     <!-- 6. WHAT'S NEXT & CONTACT FOOTER -->
     <footer id="contact" class="reveal pt-10 pb-6 text-center">
       <div class="gold-divider w-full mb-12"></div>
 
       <p class="font-script text-4xl sm:text-5xl text-goldLight mb-2">RSVP To Follow</p>
       <p class="font-sans text-sm sm:text-base text-sand/85 max-w-xl mx-auto leading-relaxed mb-8">
-        Hold the weekend or week! A quick text or email if you think you can make it helps with our rough headcount.
+        Hold the weekend or week! Fill out the form above if you think you can make it, or send us a quick text or email.
         Formal invitation with full details and meals to follow.
       </p>
 
@@ -605,6 +677,29 @@
         { threshold: 0.12 }
       );
       els.forEach((el) => observer.observe(el));
+    })();
+
+    // Count Me In form: hides visit questions for "Can't make it" and asks for one contact method
+    (function initCountForm() {
+      const form = document.getElementById('countForm');
+      const cell = document.getElementById('cell');
+      const email = document.getElementById('guestEmail');
+      const details = document.getElementById('visitDetails');
+      const button = document.getElementById('countSubmit');
+      function checkContact() {
+        cell.setCustomValidity(cell.value.trim() || email.value.trim() ? '' : 'Please enter a cell number or an email.');
+      }
+      function toggleDetails() {
+        const no = form.elements.attending.value === 'No';
+        details.style.display = no ? 'none' : '';
+        details.querySelectorAll('input').forEach((el) => { el.disabled = no; });
+      }
+      cell.addEventListener('input', checkContact);
+      email.addEventListener('input', checkContact);
+      form.querySelectorAll('input[name="attending"]').forEach((el) => el.addEventListener('change', toggleDetails));
+      form.addEventListener('submit', () => { button.disabled = true; button.textContent = 'Sending...'; });
+      window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Send My Reply'; checkContact(); toggleDetails(); });
+      checkContact();
     })();
   </script>
 </body>
