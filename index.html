@@ -516,8 +516,30 @@
             <label for="guestEmail" class="block font-sans text-sm text-goldLight mb-1.5">Best email</label>
             <input type="email" id="guestEmail" name="email" maxlength="160" autocomplete="email" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
           </div>
-          <p class="sm:col-span-2 -mt-3 font-sans text-xs text-sand/70">Please give at least one so we can send your formal invitation.</p>
+          <p class="sm:col-span-2 -mt-3 font-sans text-xs text-sand/70">Please give at least one so we can reach you.</p>
         </div>
+
+        <fieldset id="mailingAddress" style="display:none" disabled>
+          <legend class="block font-sans text-sm text-goldLight mb-1.5">Mailing address for your formal invitation</legend>
+          <div class="grid grid-cols-6 gap-4">
+            <div class="col-span-6">
+              <label for="street" class="block font-sans text-xs text-sand/80 mb-1">Street address and apartment number</label>
+              <input type="text" id="street" name="street" maxlength="160" autocomplete="street-address" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+            </div>
+            <div class="col-span-6 sm:col-span-3">
+              <label for="city" class="block font-sans text-xs text-sand/80 mb-1">City</label>
+              <input type="text" id="city" name="city" maxlength="80" autocomplete="address-level2" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+            </div>
+            <div class="col-span-3 sm:col-span-1">
+              <label for="state" class="block font-sans text-xs text-sand/80 mb-1">State</label>
+              <input type="text" id="state" name="state" maxlength="30" autocomplete="address-level1" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+            </div>
+            <div class="col-span-3 sm:col-span-2">
+              <label for="zip" class="block font-sans text-xs text-sand/80 mb-1">ZIP code</label>
+              <input type="text" id="zip" name="zip" maxlength="15" autocomplete="postal-code" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40" />
+            </div>
+          </div>
+        </fieldset>
 
         <div>
           <label for="message" class="block font-sans text-sm text-goldLight mb-1.5">Names of others coming, or a note (optional)</label>
@@ -679,12 +701,13 @@
       els.forEach((el) => observer.observe(el));
     })();
 
-    // Count Me In form: hides visit questions for "Can't make it" and asks for one contact method
+    // Count Me In form: hides visit questions for "Can't make it", shows the address for "Yes", asks for one contact method
     (function initCountForm() {
       const form = document.getElementById('countForm');
       const cell = document.getElementById('cell');
       const email = document.getElementById('guestEmail');
       const details = document.getElementById('visitDetails');
+      const mailing = document.getElementById('mailingAddress');
       const button = document.getElementById('countSubmit');
       function checkContact() {
         cell.setCustomValidity(cell.value.trim() || email.value.trim() ? '' : 'Please enter a cell number or an email.');
@@ -693,6 +716,9 @@
         const no = form.elements.attending.value === 'No';
         details.style.display = no ? 'none' : '';
         details.querySelectorAll('input').forEach((el) => { el.disabled = no; });
+        const yes = form.elements.attending.value === 'Yes';
+        mailing.style.display = yes ? '' : 'none';
+        mailing.disabled = !yes;
       }
       cell.addEventListener('input', checkContact);
       email.addEventListener('input', checkContact);
