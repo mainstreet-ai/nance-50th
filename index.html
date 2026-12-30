@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save the Date | Lloyd &amp; Virginia Nance — 50th Wedding Anniversary</title>
+
+  <!-- Google Fonts matching the video's flowing script & classic serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navyDeep: '#061a36',
+            navyMid: '#0b2545',
+            navyLight: '#13355e',
+            gold: '#d4af37',
+            goldLight: '#f3e5ab',
+            goldSoft: '#e5c96b',
+            sand: '#f8f5f0',
+          },
+          fontFamily: {
+            script: ['"Alex Brush"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            goldGlow: '0 0 28px rgba(212, 175, 55, 0.22)',
+            cardGlow: '0 12px 40px rgba(3, 12, 26, 0.55)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Deep twilight-by-the-ocean gradient background */
+    body {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 45%, rgba(19, 53, 94, 0.65) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #061a36 0%, #0b2545 48%, #061a36 100%);
+      color: #f8f5f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Full-screen subtle golden firefly canvas */
+    #fireflies-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Gentle floating motion for delicate line-art butterflies */
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(3deg);
+      }
+    }
+
+    @keyframes floatGentleAlt {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(9px) rotate(-3deg);
+      }
+    }
+
+    .butterfly-float {
+      animation: floatGentle 6.5s ease-in-out infinite;
+    }
+
+    .butterfly-float-alt {
+      animation: floatGentleAlt 7.8s ease-in-out infinite;
+    }
+
+    /* Subtle fade-in reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gold shimmer text accent */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 45%, #fff5cc 75%, #c99e2d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Glassy navy card with golden border */
+    .navy-card {
+      background: linear-gradient(160deg, rgba(11, 37, 69, 0.84) 0%, rgba(6, 26, 54, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Subtle beachy wave divider */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 50%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="font-serif antialiased relative selection:bg-gold selection:text-navyDeep">
+
+  <!-- Animated Golden Firefly Particles -->
+  <canvas id="fireflies-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Corner Butterfly Accent (Top Left) -->
+  <div class="pointer-events-none fixed top-6 left-4 sm:top-10 sm:left-8 z-10 opacity-45 butterfly-float" aria-hidden="true">
+    <svg width="110" height="72" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 68 C 28 60, 42 40, 56 32 C 62 12, 82 6, 86 24 C 89 35, 76 42, 66 41 C 80 48, 86 64, 70 68 C 58 70, 52 56, 56 44" stroke="#f3e5ab" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M56 32 C 50 14, 30 14, 30 28 C 30 39, 44 43, 56 41" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+      <path d="M72 44 C 94 52, 114 48, 134 38" stroke="#f3e5ab" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.65"/>
+    </svg>
+  </div>
+
+  <!-- Floating Corner Butterfly Accent (Top Right) -->
+  <div class="pointer-events-none fixed top-8 right-4 sm:top-12 sm:right-10 z-10 opacity-40 butterfly-float-alt" aria-hidden="true">
+    <svg width="116" height="76" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: scaleX(-1);">
+      <path d="M4 62 C 26 54, 42 38, 58 32 C 64 12, 84 8, 88 26 C 91 37, 78 44, 68 43 C 82 50, 88 66, 72 70 C 60 72, 54 58, 58 45" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 32 C 52 15, 32 15, 32 29 C 32 40, 46 44, 58 42" stroke="#f3e5ab" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+    </svg>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pb-16">
+
+    <!-- 1. HERO SECTION -->
+    <header class="pt-16 sm:pt-24 pb-12 sm:pb-16 text-center flex flex-col items-center">
+      <p class="font-script text-4xl sm:text-5xl md:text-6xl text-goldLight tracking-wide mb-2 drop-shadow">
+        Save the Date
+      </p>
+
+      <div class="flex items-center gap-3 my-2 text-gold/80">
+        <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold"></span>
+        <span class="font-sans uppercase tracking-[0.28em] text-[11px] sm:text-xs font-medium text-goldLight">
+          50 Golden Years
+        </span>
+        <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold"></span>
+      </div>
+
+      <h1 class="font-script text-5xl sm:text-7xl md:text-8xl gold-gradient-text leading-tight mt-2 mb-3 px-2">
+        Lloyd &amp; Virginia Nance
+      </h1>
+
+      <p class="font-serif text-xl sm:text-2xl md:text-3xl text-sand font-medium tracking-wide max-w-2xl">
+        The 50th Anniversary Celebration &amp; Vow Renewal
+      </p>
+
+      <p class="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] text-goldLight/90 mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <span>July 30 &amp; 31, 2027</span>
+        <span class="text-gold hidden sm:inline">•</span>
+        <span>St. Augustine, Florida</span>
+      </p>
+
+      <div class="gold-divider w-48 sm:w-72 my-7"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#announcement-video"
+          class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold via-goldSoft to-goldLight px-7 py-3 font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest text-navyDeep shadow-goldGlow transition hover:scale-[1.03] active:scale-[0.98]"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Watch the Announcement
+        </a>
+        <a
+          href="#weekend-details"
+          class="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-navyMid/50 px-7 py-3 font-sans text-xs sm:text-sm font-medium uppercase tracking-widest text-goldLight transition hover:border-goldLight hover:bg-navyLight/60"
+        >
+          Event Details
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. VIDEO SHOWCASE SECTION -->
+    <section id="announcement-video" class="reveal py-8 sm:py-12">
+      <div class="navy-card rounded-3xl p-4 sm:p-6 md:p-8 shadow-cardGlow relative overflow-hidden">
+        <!-- Subtle corner butterfly inside video frame -->
+        <div class="pointer-events-none absolute -bottom-3 -right-3 opacity-20" aria-hidden="true">
+          <svg width="100" height="65" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 68 C 28 60, 42 40, 56 32 C 62 12, 82 6, 86 24 C 89 35, 76 42, 66 41 C 80 48, 86 64, 70 68 C 58 70, 52 56, 56 44" stroke="#f3e5ab" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="text-center mb-5">
+          <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold">Watch Our Save the Date Video</h2>
+        </div>
+
+        <!-- Golden-Bordered Video Frame -->
+        <div class="mx-auto max-w-md sm:max-w-lg rounded-2xl p-[3px] bg-gradient-to-br from-goldLight via-gold to-gold/40 shadow-goldGlow">
+          <div class="rounded-[13px] overflow-hidden bg-navyDeep">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="preview.jpg"
+              class="w-full h-auto block max-h-[70vh] mx-auto bg-navyDeep"
+            >
+              <source src="video_1.mp4" type="video/mp4" />
+              Your browser does not support the HTML5 video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE WEEKEND AT A GLANCE -->
+    <section id="weekend-details" class="reveal py-10 sm:py-14">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="font-script text-4xl sm:text-5xl text-goldLight mb-1">The Weekend at a Glance</p>
+        <div class="gold-divider w-36 mx-auto my-4"></div>
+        <p class="text-lg sm:text-xl text-sand/90 leading-relaxed">
+          We, <span class="text-goldLight font-semibold">Lisa and Lorie</span>, invite you to celebrate our parents’
+          50th wedding anniversary and gather for a long-overdue family reunion by the beach in historic St. Augustine, Florida.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+        <!-- Friday Card -->
+        <div class="navy-card rounded-3xl p-7 sm:p-8 shadow-cardGlow flex flex-col justify-between relative">
+          <div>
+            <span class="inline-block rounded-full border border-gold/40 bg-navyDeep/60 px-3.5 py-1 font-sans text-[11px] uppercase tracking-[0.2em] text-goldLight mb-4">
+              Day One
+            </span>
+            <h3 class="font-serif text-3xl text-white font-semibold mb-1">
+              Friday, July 30, 2027
+            </h3>
+            <p class="font-serif italic text-xl text-goldSoft mb-4">
+              Family Reunion &amp; Actual 50th Anniversary Day
+            </p>
+            <p class="font-sans text-sm text-sand/85 leading-relaxed">
+              Kick off the weekend together as we reconnect with family from near and far on
+              Lloyd and Virginia’s <strong class="text-white font-medium">exact 50th anniversary date</strong>.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-gold/20 font-sans text-xs text-goldLight/85 leading-relaxed">
+            <strong class="text-white">Clubhouse Access:</strong> Reserved for our family from Friday afternoon through Sunday morning — our beachside home base all weekend!
+          </div>
+        </div>
+
+        <!-- Saturday Centerpiece Card -->
+        <div class="rounded-3xl p-[2px] bg-gradient-to-br from-goldLight via-gold to-gold/50 shadow-goldGlow relative">
+          <div class="rounded-[22px] h-full bg-gradient-to-b from-navyLight/95 to-navyDeep/95 p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <!-- Delicate golden sparkle corner accent -->
+            <div class="pointer-events-none absolute top-3 right-3 opacity-35" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 40 40" fill="none">
+                <path d="M20 4 L22 18 L36 20 L22 22 L20 36 L18 22 L4 20 L18 18 Z" fill="#f3e5ab"/>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block rounded-full bg-gold px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-navyDeep mb-4">
+                ★ The Main Event
+              </span>
+              <h3 class="font-serif text-3xl text-goldLight font-bold mb-1">
+                Saturday, July 31, 2027
+              </h3>
+              <p class="font-serif italic text-xl text-white mb-4">
+                50th Anniversary Celebration &amp; Vow Renewal
+              </p>
+              <p class="font-sans text-sm text-sand/90 leading-relaxed">
+                Join us as Lloyd &amp; Virginia renew their vows and we celebrate fifty unforgettable years of love, faith, and family.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-gold/30 font-sans text-xs font-medium text-goldLight leading-relaxed">
+              If you can only make part of the weekend, <span class="underline decoration-gold underline-offset-4">this is the day not to miss!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venue Address Pill -->
+      <div class="mt-8 text-center">
+        <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-2xl border border-gold/35 bg-navyMid/70 px-6 py-4 shadow-cardGlow">
+          <svg class="w-5 h-5 text-goldLight shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <p class="font-sans text-xs sm:text-sm text-sand">
+            <strong class="text-goldLight font-semibold">St. Augustine Ocean &amp; Racquet Resort</strong>
+            <span class="hidden sm:inline mx-2 text-gold/60">|</span><br class="sm:hidden" />
+            880 A1A Beach Blvd, St. Augustine, FL 32080
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GOOD TO KNOW (FINANCIAL CLARITY BANNER) -->
+    <!-- 4. FINANCIAL CLARITY BANNER -->
+    <section class="reveal py-6 sm:py-8">
+      <div class="rounded-3xl p-[1.5px] bg-gradient-to-r from-gold/40 via-goldLight to-gold/40 shadow-goldGlow">
+        <div class="rounded-[22px] bg-gradient-to-r from-navyDeep/95 via-navyMid/95 to-navyDeep/95 px-6 sm:px-10 py-8 text-center">
+          <h2 class="font-serif text-2xl sm:text-4xl gold-gradient-text font-bold mb-3">
+            No Cost or Admission Fee to Attend!
+          </h2>
+          <p class="font-sans text-sm sm:text-base text-sand/90 max-w-2xl mx-auto leading-relaxed">
+            There is no cost or admission fee to attend the family reunion or the vow renewal celebration—we simply ask that
+            everyone arrange and cover their own transportation and lodging.
+            <span class="block mt-2 font-serif italic text-xl sm:text-2xl text-goldLight">
+              Having our family together is the gift!
+            </span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHERE TO STAY -->
+    <section id="where-to-stay" class="reveal py-10 sm:py-14">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="font-script text-4xl sm:text-5xl text-goldLight mb-1">Where to Stay</p>
+        <div class="gold-divider w-36 mx-auto my-4"></div>
+        <p class="font-sans text-sm sm:text-base text-sand/85 leading-relaxed">
+          We encourage everyone to stay at the resort so we can spend as much time together as possible, though
+          other lodging arrangements are completely welcome!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Resort Condos Card -->
+        <div class="navy-card rounded-3xl p-7 sm:p-8 shadow-cardGlow flex flex-col justify-between">
+          <div>
+            <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-goldSoft mb-2">Primary Venue • Condos</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3">
+              St. Augustine Ocean &amp; Racquet Resort
+            </h3>
+            <p class="font-sans text-sm text-sand/85 leading-relaxed mb-5">
+              Spacious <strong class="text-white">2BR / 2BA condos</strong> that sleep up to 6 guests—perfect for sharing with family!
+              Choose from <span class="text-goldLight">beachfront</span>, <span class="text-goldLight">poolfront</span> (closest to the clubhouse &amp; gazebo),
+              or <span class="text-goldLight">parking-lot view</span> options. Book early, as the best units go fast!
+            </p>
+            <div class="space-y-2 font-sans text-sm text-sand/90 mb-6">
+              <p class="flex items-center gap-2">
+                <span class="text-goldLight">📞</span>
+                <span>
+                  <a href="tel:9044710932" class="font-semibold text-goldLight hover:underline">904-471-0932</a>
+                  <span class="text-xs text-sand/70 block sm:inline sm:ml-1">(Mon–Sat, 9 AM–5 PM)</span>
+                </span>
+              </p>
+              <p class="flex items-start gap-2 text-xs text-sand/75">
+                <span class="text-goldLight">📍</span>
+                <span>880 A1A Beach Blvd, St. Augustine, FL 32080</span>
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://www.oceanandracquet.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full rounded-full border border-gold bg-gold/10 px-6 py-3 font-sans text-xs font-semibold uppercase tracking-widest text-goldLight transition hover:bg-gold hover:text-navyDeep"
+          >
+            Official Resort Website
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7H4a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-1"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Guy Harvey Hotel Card -->
+        <div class="navy-card rounded-3xl p-7 sm:p-8 shadow-cardGlow flex flex-col justify-between">
+          <div>
+            <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-goldSoft mb-2">Hotel Option • Next Door</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3">
+              Guy Harvey Resort St. Augustine Beach
+            </h3>
+            <p class="font-sans text-sm text-sand/85 leading-relaxed mb-5">
+              Prefer a traditional hotel room? Guy Harvey Resort sits <strong class="text-white">right next door</strong> and shares
+              the exact same boardwalk over the dunes straight to the beach.
+            </p>
+            <div class="space-y-2 font-sans text-sm text-sand/90 mb-6">
+              <p class="flex items-center gap-2">
+                <span class="text-goldLight">📞</span>
+                <span>
+                  Reservations:
+                  <a href="tel:8555099724" class="font-semibold text-goldLight hover:underline">855-509-9724</a>
+                </span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="text-goldLight">🛎️</span>
+                <span>
+                  Front Desk:
+                  <a href="tel:9044712555" class="font-semibold text-goldLight hover:underline">904-471-2555</a>
+                </span>
+              </p>
+              <p class="flex items-start gap-2 text-xs text-sand/75">
+                <span class="text-goldLight">📍</span>
+                <span>860 A1A Beach Blvd, St. Augustine, FL 32080</span>
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://guyharveyresortstaugustinebeach.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full rounded-full border border-gold bg-gold/10 px-6 py-3 font-sans text-xs font-semibold uppercase tracking-widest text-goldLight transition hover:bg-gold hover:text-navyDeep"
+          >
+            Official Hotel Website
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7H4a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-1"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Trolley Tip -->
+      <div class="mt-6 rounded-2xl border border-gold/25 bg-navyMid/55 px-6 py-4 text-center font-sans text-xs sm:text-sm text-sand/85">
+        <span class="text-goldLight font-semibold">Getting Around:</span>
+        A trolley stops right at the resort and loops all around historic St. Augustine—no parking headaches required!
+      </div>
+
+      <!-- Optional Mini Vacation Callout -->
+      <div class="mt-6 navy-card rounded-3xl p-6 sm:p-8 shadow-cardGlow text-center">
+        <p class="font-script text-3xl sm:text-4xl text-goldLight mb-2">Make It a Mini Vacation</p>
+        <div class="gold-divider w-28 mx-auto my-3"></div>
+        <p class="font-sans text-sm sm:text-base text-sand/90 max-w-2xl mx-auto leading-relaxed">
+          If you’d like to explore and enjoy all that historic St. Augustine has to offer, you have the option to
+          <strong class="text-goldLight font-semibold">book the whole week</strong> at the resort and turn the celebration
+          into a relaxing beach getaway! Of course, there’s no pressure at all—coming just for the weekend is wonderful too.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. WHAT'S NEXT & CONTACT FOOTER -->
+    <footer id="contact" class="reveal pt-10 pb-6 text-center">
+      <div class="gold-divider w-full mb-12"></div>
+
+      <p class="font-script text-4xl sm:text-5xl text-goldLight mb-2">RSVP To Follow</p>
+      <p class="font-sans text-sm sm:text-base text-sand/85 max-w-xl mx-auto leading-relaxed mb-8">
+        Hold the weekend or week! A quick text or email if you think you can make it helps with our rough headcount.
+        Formal invitation with full details and meals to follow.
+      </p>
+
+      <!-- Daughter Contact Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-12">
+        <div class="navy-card rounded-2xl p-6 shadow-cardGlow">
+          <p class="font-serif text-2xl text-white font-semibold mb-2">Lisa</p>
+          <div class="space-y-1.5 font-sans text-sm">
+            <a href="mailto:lisanscott1@gmail.com" class="block text-goldLight hover:underline break-all">
+              lisanscott1@gmail.com
+            </a>
+            <a href="tel:7729857158" class="block text-sand/90 hover:text-goldLight transition">
+              772-985-7158
+            </a>
+          </div>
+        </div>
+
+        <div class="navy-card rounded-2xl p-6 shadow-cardGlow">
+          <p class="font-serif text-2xl text-white font-semibold mb-2">Lorie</p>
+          <div class="space-y-1.5 font-sans text-sm">
+            <a href="tel:9048462158" class="block text-goldLight hover:underline">
+              904-846-2158
+            </a>
+            <span class="block text-xs text-sand/65">Call or text anytime</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Closing Signature & Delicate Butterfly -->
+      <div class="flex flex-col items-center gap-3">
+        <p class="font-script text-4xl sm:text-5xl gold-gradient-text">
+          With love from the family
+        </p>
+        <svg width="86" height="54" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="opacity-65 butterfly-float">
+          <path d="M12 64 C 32 58, 46 38, 60 32 C 66 12, 86 8, 90 26 C 93 37, 80 44, 70 43 C 84 50, 90 66, 74 70 C 62 72, 56 58, 60 45" stroke="#f3e5ab" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 32 C 54 15, 34 15, 34 29 C 34 40, 48 44, 60 42" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+        <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-sand/50 mt-2">
+          July 30 &amp; 31, 2027 • St. Augustine, Florida
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Softly drifting golden firefly particles matching the video's twilight sparkles
+    (function initFireflies() {
+      const canvas = document.getElementById('fireflies-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const fireflies = [];
+      const count = 42;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createFirefly() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.1 + 0.8,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.24 - 0.06,
+          alpha: Math.random() * 0.6 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.018 + 0.008,
+        };
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < count; i++) {
+        fireflies.push(createFirefly());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const f of fireflies) {
+          f.x += f.vx;
+          f.y += f.vy;
+          f.phase += f.speed;
+
+          if (f.x < -10) f.x = width + 10;
+          if (f.x > width + 10) f.x = -10;
+          if (f.y < -10) f.y = height + 10;
+          if (f.y > height + 10) f.y = -10;
+
+          const glow = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(f.phase));
+          const opacity = f.alpha * glow;
+
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 5.5);
+          grad.addColorStop(0, `rgba(243, 229, 171, ${opacity})`);
+          grad.addColorStop(0.35, `rgba(212, 175, 55, ${opacity * 0.5})`);
+          grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', animate);
+    })();
+
+    // Smooth scroll-reveal for sections
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      els.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
