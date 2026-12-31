@@ -234,6 +234,7 @@
         <div class="mx-auto max-w-md sm:max-w-lg rounded-2xl p-[3px] bg-gradient-to-br from-goldLight via-gold to-gold/40 shadow-goldGlow">
           <div class="rounded-[13px] overflow-hidden bg-navyDeep">
             <video
+              id="mainVideo"
               controls
               playsinline
               preload="metadata"
@@ -244,6 +245,14 @@
               Your browser does not support the HTML5 video tag.
             </video>
           </div>
+        </div>
+        <div class="text-center mt-6">
+          <a
+            href="#count-me-in"
+            class="inline-flex items-center rounded-full bg-gradient-to-r from-gold via-goldSoft to-goldLight px-9 py-3.5 font-sans text-sm sm:text-base font-semibold uppercase tracking-widest text-navyDeep shadow-goldGlow transition hover:scale-[1.03] active:scale-[0.98]"
+          >
+            RSVP Now
+          </a>
         </div>
       </div>
     </section>
@@ -726,6 +735,18 @@
       form.addEventListener('submit', () => { button.disabled = true; button.textContent = 'Sending...'; });
       window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Send My Reply'; checkContact(); toggleDetails(); });
       checkContact();
+    })();
+
+    // When the video ends, leave full screen and go to the Count Me In form.
+    (function () {
+      const video = document.getElementById('mainVideo');
+      video.addEventListener('ended', async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
+        } catch (e) {}
+        setTimeout(() => document.getElementById('count-me-in').scrollIntoView({ behavior: 'smooth' }), 300);
+      });
     })();
   </script>
 </body>

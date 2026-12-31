@@ -115,6 +115,25 @@
       transform: translateY(-1px);
     }
 
+    .btn-rsvp {
+      display: inline-block;
+      padding: 15px 40px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      color: var(--navy-deep);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 22px rgba(212, 175, 99, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-rsvp:hover {
+      transform: translateY(-1px);
+    }
+
     .hint {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -137,14 +156,15 @@
   </main>
 
   <div class="actions">
+    <a class="btn-rsvp" href="index.html#count-me-in">RSVP Now</a>
     <a class="btn-skip" href="index.html">Skip to Website Details &rarr;</a>
-    <p class="hint">You’ll be taken to the full anniversary website automatically when the video ends.</p>
+    <p class="hint">When the video ends, you’ll be taken to the form to let us know if you can make it.</p>
   </div>
 
   <script>
     const video = document.getElementById('saveTheDateVideo');
     video.addEventListener('ended', () => {
-      window.location.href = 'index.html';
+      window.location.href = 'index.html#count-me-in';
     });
   </script>
 </body>
