@@ -140,9 +140,21 @@
       font-size: 1rem;
       color: rgba(248, 245, 236, 0.78);
     }
+
+    .ask {
+      max-width: 30rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--gold-soft);
+    }
+
+    .fine {
+      font-size: 0.75rem;
+      color: rgba(248, 245, 236, 0.65);
+    }
   </style>
 </head>
-<body>
+<body data-page="video">
   <header class="intro-header">
     <p class="eyebrow">July 30 – August 1, 2027 &bull; St. Augustine, FL</p>
     <h1>Lloyd &amp; Virginia Nance</h1>
@@ -159,6 +171,8 @@
     <a class="btn-rsvp" href="index.html#count-me-in">RSVP Now</a>
     <a class="btn-skip" href="index.html">Skip to Website Details &rarr;</a>
     <p class="hint">When the video ends, you’ll be taken to the form to let us know if you can make it.</p>
+    <p class="ask">Please RSVP on the form, not by replying to our text or email, so we can count everyone.</p>
+    <p class="fine">We count visits to this site, including which invitation links are opened.</p>
   </div>
 
   <script>
@@ -172,5 +186,6 @@
       window.location.href = home + '#count-me-in';
     });
   </script>
+  <script src="visits.js"></script>
 </body>
 </html>
