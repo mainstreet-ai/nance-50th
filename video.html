@@ -163,8 +163,13 @@
 
   <script>
     const video = document.getElementById('saveTheDateVideo');
+    // A personal invitation link (?i=code) stays with the guest through to the form.
+    const invite = (new URLSearchParams(location.search).get('i') || '').toLowerCase();
+    const home = /^[a-z0-9]{8}$/.test(invite) ? '/?i=' + invite : '/';
+    document.querySelector('.btn-rsvp').href = home + '#count-me-in';
+    document.querySelector('.btn-skip').href = home;
     video.addEventListener('ended', () => {
-      window.location.href = 'index.html#count-me-in';
+      window.location.href = home + '#count-me-in';
     });
   </script>
 </body>

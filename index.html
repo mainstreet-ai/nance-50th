@@ -555,6 +555,7 @@
           <textarea id="message" name="message" rows="3" maxlength="1500" class="w-full rounded-xl border border-gold/35 bg-navyDeep/70 px-4 py-3 font-sans text-base text-white placeholder-sand/40 focus:border-goldLight focus:outline-none focus:ring-2 focus:ring-gold/40"></textarea>
         </div>
 
+        <input type="hidden" name="invite" id="inviteCode" value="" />
         <div style="position:absolute;left:-9999px" aria-hidden="true">
           <label>Leave this blank <input type="text" name="nfa_extra" tabindex="-1" autocomplete="off" /></label>
         </div>
@@ -734,6 +735,8 @@
       form.querySelectorAll('input[name="attending"]').forEach((el) => el.addEventListener('change', toggleDetails));
       form.addEventListener('submit', () => { button.disabled = true; button.textContent = 'Sending...'; });
       window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = 'Send My Reply'; checkContact(); toggleDetails(); });
+      const invite = (new URLSearchParams(location.search).get('i') || '').toLowerCase();
+      if (/^[a-z0-9]{8}$/.test(invite)) document.getElementById('inviteCode').value = invite;
       checkContact();
     })();
 
